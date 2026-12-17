@@ -195,3 +195,13 @@ func TestIssueExportData(t *testing.T) {
 		})
 	}
 }
+
+func TestUserExportDataBot(t *testing.T) {
+	bot := User{ID: "123", Login: "dependabot[bot]", Type: "Bot"}
+	data := bot.ExportData()
+	assert.Equal(t, true, data["is_bot"])
+	assert.Equal(t, "app/dependabot", data["login"])
+
+	legacyBot := User{Login: "ghost"}
+	assert.Equal(t, "app/ghost", legacyBot.ExportData()["login"])
+}

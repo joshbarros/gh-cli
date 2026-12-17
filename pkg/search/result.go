@@ -261,14 +261,14 @@ func (u User) IsBot() bool {
 	// copied from api/queries_issue.go
 	// would ideally be shared, but it would require coordinating a "user"
 	// abstraction in a bunch of places.
-	return u.ID == ""
+	return u.ID == "" || u.Type == "Bot"
 }
 
 func (u User) ExportData() map[string]any {
 	isBot := u.IsBot()
 	login := u.Login
 	if isBot {
-		login = "app/" + login
+		login = "app/" + strings.TrimSuffix(login, "[bot]")
 	}
 	return map[string]any{
 		"id":     u.ID,
